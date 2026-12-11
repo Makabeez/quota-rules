@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="quota-rules: a home-office day budget that fills up to the 40% line">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#12233d"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="16" fill="url(#bg)"/>
+  <text x="48" y="92" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="44" font-weight="700" fill="#f8fafc">quota-rules</text>
+  <text x="48" y="128" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" fill="#94a3b8">Your home-office day budget, before your tax status flips.</text>
+  <!-- gauge track -->
+  <rect x="48" y="164" width="864" height="22" rx="11" fill="#1e293b"/>
+  <!-- fill animates from 0 to 37% and holds -->
+  <rect x="48" y="164" height="22" rx="11" fill="#38bdf8" width="0">
+    <animate attributeName="width" values="0;320;320" keyTimes="0;0.6;1" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <!-- 40% line -->
+  <line x1="393.6" x2="393.6" y1="154" y2="196" stroke="#f59e0b" stroke-width="3"/>
+  <text x="393.6" y="216" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#f59e0b">40% tax line</text>
+  <!-- 50% social-security line -->
+  <line x1="480" x2="480" y1="154" y2="196" stroke="#f43f5e" stroke-width="3" stroke-dasharray="4 4"/>
+  <text x="480" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#f43f5e">50% social security</text>
+  <text x="912" y="216" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#64748b">France → Geneva · rules as data, with sources</text>
+</svg>

@@ -1,0 +1,64 @@
+{
+  "id": "fr-resident-geneva-employer",
+  "label": "Resident of France, employed in the canton of Geneva",
+  "asOf": "2026-12-09",
+  "disclaimer": "Not tax or legal advice. Rules as of the date shown. Check with your employer or the tax office.",
+  "tax": {
+    "period": "calendar-year",
+    "teleworkCap": 0.4,
+    "missionDayCap": 10,
+    "missionImputationOrder": ["FR", "OTHER"],
+    "simplifiedAnnualDays": 240,
+    "rules": [
+      "Telework from France up to 40% of annual working time keeps the whole salary taxable in Switzerland.",
+      "Up to 10 temporary-mission days a year (in France or a third state) count toward the same 40%, imputed after telework days and only within the remaining quota.",
+      "Mission days beyond the 10-day cap or beyond the 40% quota are taxable in France, without prejudice to a France-third-state treaty.",
+      "If telework alone exceeds 40%, the agreement does not apply: every telework day and every mission day is taxable in France from day one; days worked in Switzerland stay taxable in Switzerland.",
+      "Part-time: the limit applies pro rata to the activity rate.",
+      "Simplified method: 240 working days a year for full time; a day counts as telework when it is worked mainly or entirely abroad."
+    ],
+    "sources": [
+      {
+        "title": "ge.ch - Imposition du teletravail des personnes frontalieres: jusqu'a 40% (updated 16 Apr 2026)",
+        "url": "https://www.ge.ch/imposition-du-teletravail-personnes-frontalieres/40-activite-teletravail"
+      },
+      {
+        "title": "ge.ch - Au-dela de 40% d'activite en teletravail",
+        "url": "https://www.ge.ch/imposition-du-teletravail-personnes-frontalieres/au-dela-40-activite-teletravail"
+      },
+      {
+        "title": "ge.ch - Employer presentation with worked examples (TT and MT)",
+        "url": "https://www.ge.ch/document/43032/annexe/file/609329"
+      },
+      {
+        "title": "ESTV - Exemples d'application, accord interpretatif du 29 avril 2026 (CDI France-Suisse)",
+        "url": "https://www.estv.admin.ch/dam/fr/sd-web/Hy-Y-kaO7eLV/int-laender-fr-dba-exemplare-ai-cdi-20260429-fr.pdf"
+      }
+    ]
+  },
+  "socialSecurity": {
+    "period": "12-months",
+    "estimateOnly": true,
+    "lowerBound": 0.25,
+    "upperBound": 0.5,
+    "rules": [
+      "Below 25% of working time in the residence state: standard multi-state rules, coverage stays with the employer's state.",
+      "From 25% up to 49.9%: coverage can stay in Switzerland under the Framework Agreement on cross-border telework, if the employer requests an A1 certificate.",
+      "50% or more: coverage moves to the residence state."
+    ],
+    "sources": [
+      {
+        "title": "PwC Switzerland - Cross-border home office work and A1 certificates",
+        "url": "https://pwc.ch/en/insights/mybusiness/cross-border-homeoffice-work.html"
+      },
+      {
+        "title": "EURES - Cross-border telework and social security",
+        "url": "https://eures.europa.eu/whats-latest-cross-border-telework-and-social-security-2023-11-13_en"
+      },
+      {
+        "title": "KPMG - Framework Agreement on cross-border telework (49.9%)",
+        "url": "https://kpmg.com/xx/en/our-insights/gms-flash-alert/flash-alert-2024-020.html"
+      }
+    ]
+  }
+}
