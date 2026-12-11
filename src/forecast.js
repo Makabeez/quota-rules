@@ -47,11 +47,12 @@ export function forecastYear(opts, rules) {
   const r = tally(recent);
   const n = recent.length;
   const perMonth = 21.7 * workRate; // average working days a month, used to turn monthly inputs into a daily pace
+  // Trips are one-offs, usually known in advance: they count only when logged or planned,
+  // never extrapolated from history. A what-if can still set a trip pace explicitly.
   const pace = {
     home: whatIf.homePerWeek != null ? whatIf.homePerWeek / 5 : n ? r.telework / n : 0,
-    missionFR: whatIf.missionFRPerMonth != null ? whatIf.missionFRPerMonth / perMonth : n ? r.missionFR / n : 0,
-    missionOther:
-      whatIf.missionOtherPerMonth != null ? whatIf.missionOtherPerMonth / perMonth : n ? r.missionOther / n : 0,
+    missionFR: whatIf.missionFRPerMonth != null ? whatIf.missionFRPerMonth / perMonth : 0,
+    missionOther: whatIf.missionOtherPerMonth != null ? whatIf.missionOtherPerMonth / perMonth : 0,
   };
   const paceSource = whatIf.homePerWeek != null ? 'what-if' : n ? 'history' : 'none';
   if (pace.home + pace.missionFR + pace.missionOther > 1 + 1e-9) {

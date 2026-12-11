@@ -1,11 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import data from '../rules/fr-ch-geneva.json' with { type: 'json' };
 
-const here = dirname(fileURLToPath(import.meta.url));
-
-/** Load the bundled FR-resident / Geneva-employer rule set. */
+/**
+ * Load the bundled FR-resident / Geneva-employer rule set.
+ * Uses a JSON import so the same code runs in Node and in browser bundlers (Vite, esbuild).
+ * Returns a deep copy, so callers can't mutate the shared rules.
+ */
 export function loadRules() {
-  const path = join(here, '..', 'rules', 'fr-ch-geneva.json');
-  return JSON.parse(readFileSync(path, 'utf8'));
+  return structuredClone(data);
 }

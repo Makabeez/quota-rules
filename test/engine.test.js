@@ -111,3 +111,13 @@ test('forecast: projected working days never exceed the annual total', () => {
   const f = forecastYear({ days, year: 2027, asOf: '2027-01-04', whatIf: { homePerWeek: 5 } }, rules);
   assert.ok(f.projected.days.telework <= 240 + 1e-9);
 });
+
+test('forecast: a one-off trip is not extrapolated', () => {
+  const csv = ['date,kind,country'];
+  for (const d of workingDaysBetween('2027-01-04', '2027-03-12')) {
+    csv.push(d >= '2027-03-10' ? `${d},mission,FR` : `${d},office,`);
+  }
+  const f = forecastYear({ days: parseDaysCsv(csv.join('\n')), year: 2027, asOf: '2027-03-12' }, rules);
+  assert.equal(f.projected.days.missionFR, 3);
+  assert.equal(f.pace.missionFRPerMonth, 0);
+});

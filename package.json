@@ -1,6 +1,6 @@
 {
   "name": "quota-rules",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Home-office day budget for cross-border workers: the France-Geneva 40% telework rule, the 10-day mission cap and the social-security thresholds, as code with sources.",
   "type": "module",
   "main": "./src/index.js",
@@ -22,7 +22,7 @@
     "demo": "node bin/quota-rules.js examples && node bin/quota-rules.js forecast --days examples/sample-2026.csv --as-of 2026-06-30"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "keywords": ["telework", "frontalier", "geneva", "cross-border", "tax", "amplify"],
   "license": "MIT",

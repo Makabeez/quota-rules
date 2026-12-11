@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
 [![Built for AWS Amplify](https://img.shields.io/badge/Built_for-AWS_Amplify-ff9900?style=for-the-badge)](https://aws.amazon.com/amplify/)
 
-![Node](https://img.shields.io/badge/node-%E2%89%A520-339933) ![Dependencies](https://img.shields.io/badge/dependencies-0-blue) ![Tests](https://img.shields.io/badge/tests-11_passing-22c55e)
+![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933) ![Dependencies](https://img.shields.io/badge/dependencies-0-blue) ![Tests](https://img.shields.io/badge/tests-12_passing-22c55e)
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ## Try it in 30 seconds
 
-No install, no account, no keys. Node 20 or later:
+No install, no account, no keys. Node 22.12 or later:
 
 ```bash
 git clone https://github.com/Makabeez/quota-rules.git && cd quota-rules
@@ -112,7 +112,7 @@ Every threshold lives in [`rules/fr-ch-geneva.json`](rules/fr-ch-geneva.json) wi
 ## How the forecast works
 
 1. Logged days up to `--as-of` give the budget so far.
-2. The pace is the share of home and mission days over the last 8 weeks of logged working days, or your what-if (`--home-per-week`).
+2. The pace is the share of home days over the last 8 weeks of logged working days, or your what-if (`--home-per-week`). Business trips are one-offs: they count when you log or plan them and are never extrapolated.
 3. The remaining Geneva working days (weekdays minus cantonal holidays) are scaled so the year adds up to 240 × your rate. This spreads leave evenly.
 4. Days you already planned (for example a holiday or a known home week) are used as planned.
 5. The first date where cumulative home days pass 40% is the crossing date.
@@ -164,7 +164,7 @@ Types ship in `index.d.ts`. Zero runtime dependencies.
 ## Local development
 
 ```bash
-npm test          # 11 tests, Node's built-in runner, no install
+npm test          # 12 tests, Node's built-in runner, no install
 npm run demo      # examples + sample forecast
 ```
 
